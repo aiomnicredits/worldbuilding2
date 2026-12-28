@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #F8F7F4;
+  --color-cream-soft: #F2F0EB;
+  --color-surface: #FFFFFF;
+  --color-obsidian: #0D0D0D;
+  --color-obsidian-soft: #171717;
+  --color-ink: #111111;
+  --color-ink-muted: #5C5B57;
+  --color-line: #E5E2DC;
+
+  --font-sans: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F8F7F4;
+    color: #111111;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #F8F7F4;
+    color: #111111;
+    font-family: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #0D0D0D;
+    color: #F8F7F4;
+  }
+}
+
+/* Blinking editorial cursor accent */
+@keyframes wb-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  animation: wb-blink 1.05s step-end infinite;
+}
+
+/* Subtle slow ken-burns fallback behind hero video */
+@keyframes wb-pan {
+  0% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+}
+
+.animate-slow-pan {
+  animation: wb-pan 26s ease-in-out infinite;
+}
+
+/* Hide scrollbars cleanly for horizontal carousel */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle glass panel helper */
+.glass-light {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.glass-dark {
+  background: rgba(13, 13, 13, 0.62);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* 3D perspective stage */
+.perspective-stage {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Subtle dash flow animation for hero connector lines */
+@keyframes dash-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-dash-flow {
+  animation: dash-flow 1.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-blink,
+  .animate-slow-pan,
+  .animate-dash-flow {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
